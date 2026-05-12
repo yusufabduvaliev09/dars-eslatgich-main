@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection - каждый пользователь может читать/писать только свои данные
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+      
+      // Все подколлекции пользователя
+      match /{document=**} {
+        allow read, write: if request.auth.uid == userId;
+      }
+    }
+    
+    // userTokens collection - для FCM токенов
+    match /userTokens/{userId} {
+      allow read, write: if request.auth.uid == userId;
+    }
+  }
+}

@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Karla:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Islomiy Darslar — Premium tinch zamonaviy dizayn */
+
+@layer base {
+  :root {
+    /* Asos — iliq krem qog'oz, kitob ruhi */
+    --background: 36 28% 94%;
+    --background-deep: 36 22% 90%;
+    --foreground: 30 10% 12%;
+
+    --card: 36 35% 97%;
+    --card-foreground: 30 10% 12%;
+
+    --popover: 36 35% 97%;
+    --popover-foreground: 30 10% 12%;
+
+    /* Asosiy — chuqur qora siyoh */
+    --primary: 30 8% 14%;
+    --primary-foreground: 36 30% 96%;
+    --primary-glow: 30 8% 28%;
+    --primary-soft: 36 18% 86%;
+
+    /* Aksent — nozik tutun */
+    --gold: 30 10% 20%;
+    --gold-soft: 30 8% 60%;
+
+    --secondary: 36 22% 90%;
+    --secondary-foreground: 30 10% 14%;
+
+    --muted: 36 18% 89%;
+    --muted-foreground: 30 6% 38%;
+
+    --accent: 36 22% 88%;
+    --accent-foreground: 30 10% 14%;
+
+    --destructive: 0 55% 42%;
+    --destructive-foreground: 36 30% 96%;
+
+    --border: 36 18% 82%;
+    --input: 36 18% 86%;
+    --ring: 30 10% 18%;
+
+    --radius: 0.5rem;
+
+    /* Bento grid uchun nozik gradientlar */
+    --gradient-primary: linear-gradient(135deg, hsl(30 10% 14%) 0%, hsl(30 8% 24%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(30 10% 20%), hsl(30 8% 35%));
+    --gradient-soft: linear-gradient(180deg, hsl(36 30% 96%) 0%, hsl(36 22% 91%) 100%);
+    --gradient-card: linear-gradient(160deg, hsl(36 35% 98%) 0%, hsl(36 28% 94%) 100%);
+    --gradient-mesh:
+      radial-gradient(at 0% 0%, hsl(36 30% 92% / 0.8) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsl(36 25% 90% / 0.6) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, hsl(36 22% 88% / 0.5) 0px, transparent 50%);
+
+    /* Soyalar — nozik, qog'oz ko'tarilishi */
+    --shadow-soft: 0 1px 2px hsl(30 15% 15% / 0.04), 0 2px 8px -2px hsl(30 15% 15% / 0.06);
+    --shadow-card: 0 1px 3px hsl(30 15% 15% / 0.05), 0 4px 16px -4px hsl(30 15% 15% / 0.08);
+    --shadow-elevated: 0 2px 6px hsl(30 15% 15% / 0.06), 0 12px 32px -12px hsl(30 15% 15% / 0.18);
+    --shadow-glow: 0 0 40px -8px hsl(30 10% 30% / 0.2);
+    --shadow-gold: 0 2px 12px -4px hsl(30 10% 25% / 0.25);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    --background: 30 8% 8%;
+    --background-deep: 30 8% 5%;
+    --foreground: 36 25% 92%;
+    --card: 30 8% 11%;
+    --card-foreground: 36 25% 92%;
+    --popover: 30 8% 11%;
+    --popover-foreground: 36 25% 92%;
+    --primary: 36 25% 92%;
+    --primary-foreground: 30 8% 8%;
+    --primary-glow: 36 25% 80%;
+    --primary-soft: 30 8% 18%;
+    --gold: 36 20% 75%;
+    --gold-soft: 30 8% 40%;
+    --secondary: 30 6% 16%;
+    --secondary-foreground: 36 25% 92%;
+    --muted: 30 6% 14%;
+    --muted-foreground: 36 12% 58%;
+    --accent: 30 6% 18%;
+    --accent-foreground: 36 25% 92%;
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 36 25% 96%;
+    --border: 30 6% 18%;
+    --input: 30 6% 16%;
+    --ring: 36 25% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Karla', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    background-image: var(--gradient-mesh);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-weight: 500;
+    @apply tracking-tight;
+    letter-spacing: -0.015em;
+  }
+
+  /* Selection */
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+    color: hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-body {
+    font-family: 'Karla', system-ui, sans-serif;
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-gold { background: var(--gradient-gold); }
+  .gradient-soft { background: var(--gradient-soft); }
+  .gradient-card { background: var(--gradient-card); }
+  .gradient-mesh { background-image: var(--gradient-mesh); }
+
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+
+  .transition-smooth { transition: var(--transition-smooth); }
+  .transition-spring { transition: var(--transition-spring); }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Global — scrollbar'larni butunlay yashirish */
+  *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  * { -ms-overflow-style: none; scrollbar-width: none; }
+  html, body { -ms-overflow-style: none; scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+  /* Subtle islamic geometric pattern */
+  .pattern-geometric {
+    background-image:
+      radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }

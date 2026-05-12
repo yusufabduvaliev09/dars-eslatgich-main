@@ -1,0 +1,60 @@
+workflows:
+  ios-unsigned-build:
+    name: iOS Unsigned Build (Sideloadly uchun)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 22
+      xcode: latest
+      cocoapods: default
+      vars:
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+        BUNDLE_ID: "app.lovable.899821e9ebbe4faa9d60e1c8a99d17b4"
+    scripts:
+      - name: NPM bog'liqliklarni o'rnatish
+        script: |
+          npm install
+
+      - name: Web ilovani build qilish
+        script: |
+          npm run build
+
+      - name: iOS platformasini qo'shish (agar yo'q bo'lsa)
+        script: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+
+      - name: Capacitor sync
+        script: |
+          npx cap sync ios
+
+      - name: CocoaPods o'rnatish
+        script: |
+          cd ios/App && pod install
+
+      - name: Imzosiz .ipa yaratish (Sideloadly uchun)
+        script: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO
+
+          # .app faylini Payload papkasiga joylash va .ipa qilib zip qilish
+          cd build/Build/Products/Release-iphoneos
+          mkdir -p Payload
+          cp -r App.app Payload/
+          zip -r App-unsigned.ipa Payload
+          mkdir -p $CM_BUILD_DIR/output
+          cp App-unsigned.ipa $CM_BUILD_DIR/output/
+
+    artifacts:
+      - output/*.ipa
+      - ios/App/build/Build/Products/Release-iphoneos/*.app
